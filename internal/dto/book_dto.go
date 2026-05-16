@@ -1,24 +1,35 @@
 package dto
 
+import "github.com/google/uuid"
+
 type CreateBookDTO struct {
-	Title       string `json:"title"       binding:"required,min=1,max=255"`
-	Author      string `json:"author"      binding:"required,min=1,max=255"`
-	Description string `json:"description"`
-	Year        int    `json:"year"        binding:"min=0,max=2100"`
+	Title       string      `json:"title"       binding:"required,min=1,max=255"`
+	AuthorName  string      `json:"authorName"  binding:"omitempty,max=255"`
+	Description string      `json:"description"`
+	Year        int         `json:"year"        binding:"min=0,max=2100"`
+	AuthorID    *uuid.UUID  `json:"authorId"`
+	PublisherID *uuid.UUID  `json:"publisherId"`
+	GenreIDs    []uuid.UUID `json:"genreIds"`
 }
 
 type UpdateBookDTO struct {
-	Title       string `json:"title"       binding:"required,min=1,max=255"`
-	Author      string `json:"author"      binding:"required,min=1,max=255"`
-	Description string `json:"description"`
-	Year        int    `json:"year"        binding:"min=0,max=2100"`
+	Title       string      `json:"title"       binding:"required,min=1,max=255"`
+	AuthorName  string      `json:"authorName"  binding:"omitempty,max=255"`
+	Description string      `json:"description"`
+	Year        int         `json:"year"        binding:"min=0,max=2100"`
+	AuthorID    *uuid.UUID  `json:"authorId"`
+	PublisherID *uuid.UUID  `json:"publisherId"`
+	GenreIDs    []uuid.UUID `json:"genreIds"`
 }
 
 type PatchBookDTO struct {
-	Title       *string `json:"title"       binding:"omitempty,min=1,max=255"`
-	Author      *string `json:"author"      binding:"omitempty,min=1,max=255"`
-	Description *string `json:"description"`
-	Year        *int    `json:"year"        binding:"omitempty,min=0,max=2100"`
+	Title       *string     `json:"title"       binding:"omitempty,min=1,max=255"`
+	AuthorName  *string     `json:"authorName"  binding:"omitempty,max=255"`
+	Description *string     `json:"description"`
+	Year        *int        `json:"year"        binding:"omitempty,min=0,max=2100"`
+	AuthorID    *uuid.UUID  `json:"authorId"`
+	PublisherID *uuid.UUID  `json:"publisherId"`
+	GenreIDs    []uuid.UUID `json:"genreIds"`
 }
 
 type PaginationDTO struct {
