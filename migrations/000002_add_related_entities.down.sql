@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS book_genres;
+
+ALTER TABLE books
+    DROP COLUMN IF EXISTS author_id,
+    DROP COLUMN IF EXISTS publisher_id;
+
+DROP TABLE IF EXISTS genres;
+DROP TABLE IF EXISTS publishers;
+DROP TABLE IF EXISTS authors;

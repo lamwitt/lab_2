@@ -31,7 +31,8 @@ func (r *BookRepository) FindAll(p *dto.PaginationDTO) (*PaginatedResult, error)
 		return nil, err
 	}
 
-	if err := r.db.Offset(offset).Limit(p.Limit).Find(&books).Error; err != nil {
+	if err := r.db.Preload("Author").Preload("Publisher").Preload("Genres").
+		Offset(offset).Limit(p.Limit).Find(&books).Error; err != nil {
 		return nil, err
 	}
 
@@ -40,7 +41,8 @@ func (r *BookRepository) FindAll(p *dto.PaginationDTO) (*PaginatedResult, error)
 
 func (r *BookRepository) FindByID(id uuid.UUID) (*models.Book, error) {
 	var book models.Book
-	if err := r.db.First(&book, "id = ?", id).Error; err != nil {
+	if err := r.db.Preload("Author").Preload("Publisher").Preload("Genres").
+		First(&book, "id = ?", id).Error; err != nil {
 		return nil, err
 	}
 	return &book, nil
@@ -52,6 +54,10 @@ func (r *BookRepository) Create(book *models.Book) error {
 
 func (r *BookRepository) Save(book *models.Book) error {
 	return r.db.Save(book).Error
+}
+
+func (r *BookRepository) ReplaceGenres(book *models.Book, genres []models.Genre) error {
+	return r.db.Model(book).Association("Genres").Replace(genres)
 }
 
 func (r *BookRepository) Delete(id uuid.UUID) error {
